@@ -1,0 +1,20 @@
+---
+import Card from './Card.astro';
+import type { Card as CardT } from '../utils/cards';
+interface Props { cards: CardT[]; }
+const { cards } = Astro.props;
+---
+<div class="grid">
+  {cards.map((c) => <Card card={c} />)}
+</div>
+
+<style>
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+@media (max-width: 640px) {
+  .grid { grid-template-columns: 1fr; }
+}
+</style>

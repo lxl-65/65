@@ -1,0 +1,15 @@
+---
+interface Props { tags: string[]; current?: string; }
+const { tags, current } = Astro.props;
+---
+<div class="tagbar">
+  {tags.map((t) => (
+    <a class={`tag ${t === current ? 'on' : ''}`} href={`/tag/${t}`}>{t}</a>
+  ))}
+</div>
+
+<style>
+.tagbar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+.tag { font-size: 11px; color: var(--faint); border: 1px solid var(--line); border-radius: 20px; padding: 3px 9px; }
+.tag.on { color: var(--accent); border-color: var(--accent); background: var(--accent-bg); }
+</style>
