@@ -1,0 +1,6 @@
+[
+  { "id": "about-me", "title": "关于我这个人", "order": 1 },
+  { "id": "talk", "title": "怎么跟我沟通", "order": 2 },
+  { "id": "trouble", "title": "出了问题怎么办", "order": 3 },
+  { "id": "boundaries", "title": "边界与雷区", "order": 4 }
+]
