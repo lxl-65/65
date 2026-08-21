@@ -1,0 +1,28 @@
+{
+  "name": "6a880ec46aafdca9e091fb32",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "test": "vitest run"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "astro": "^7.2.4"
+  },
+  "devDependencies": {
+    "@types/hast": "^3.0.5",
+    "unist-util-visit": "^5.1.0",
+    "vitest": "^4.1.11"
+  }
+}
