@@ -1,0 +1,23 @@
+---
+import Layout from '../../components/Layout.astro';
+import CardGrid from '../../components/CardGrid.astro';
+import TagBar from '../../components/TagBar.astro';
+import { fetchAllTags, fetchCardsByTag } from '../../utils/cards';
+
+export async function getStaticPaths() {
+  const tags = await fetchAllTags();
+  return tags.map((t) => ({ params: { tag: t }, props: { tag: t } }));
+}
+const { tag } = Astro.props;
+const tags = await fetchAllTags();
+const cards = await fetchCardsByTag(tag);
+---
+<Layout title={`标签：${tag}`} active="tag">
+  <a href="/" style="font-size:12px;color:var(--sub);display:inline-block;margin-bottom:14px">← 全部词条</a>
+  <h1 style="margin:0;font-size:20px">标签：{tag}</h1>
+  <p class="subtitle" style="margin:4px 0 0">{cards.length} 个词条</p>
+  <div style="margin-top:18px">
+    <TagBar tags={tags} current={tag} />
+  </div>
+  <CardGrid cards={cards} />
+</Layout>

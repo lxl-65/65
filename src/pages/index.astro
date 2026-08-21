@@ -1,0 +1,27 @@
+---
+import Layout from '../components/Layout.astro';
+import CardGrid from '../components/CardGrid.astro';
+import { getGroups, fetchCardsByGroup } from '../utils/cards';
+
+const groups = getGroups();
+const grouped = await Promise.all(
+  groups.map(async (g) => ({ group: g, cards: await fetchCardsByGroup(g.id) }))
+);
+---
+<Layout title="与我交流" active="home">
+  <header style="display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:8px">
+    <div>
+      <h1 style="margin:0;font-size:22px">与我交流</h1>
+      <p class="subtitle" style="margin:4px 0 0">给想走近我的人</p>
+    </div>
+  </header>
+  <div style="height:30px;border:1px solid var(--line);border-radius:8px;display:flex;align-items:center;padding:0 10px;color:var(--faint);font-size:12px;margin:14px 0 18px">
+    搜索词条…
+  </div>
+  {grouped.map(({ group, cards }) => cards.length > 0 && (
+    <section>
+      <div class="label" style="margin:18px 0 10px">{group.title}</div>
+      <CardGrid cards={cards} />
+    </section>
+  ))}
+</Layout>
