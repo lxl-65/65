@@ -1,0 +1,25 @@
+---
+import '../styles/global.css';
+interface Props { title: string; active?: 'home' | 'tag' | 'about'; }
+const { title, active = 'home' } = Astro.props;
+---
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title} · 与我交流</title>
+</head>
+<body>
+  <div class="container">
+    <slot />
+  </div>
+  <nav class="tabbar">
+    <div class="row">
+      <a class={`tb ${active === 'home' ? 'on' : ''}`} href="/">首页</a>
+      <a class={`tb ${active === 'tag' ? 'on' : ''}`} href="/tag/冲突">标签</a>
+      <a class={`tb ${active === 'about' ? 'on' : ''}`} href="/about">关于</a>
+    </div>
+  </nav>
+</body>
+</html>
