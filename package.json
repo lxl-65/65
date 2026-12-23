@@ -1,7 +1,7 @@
 {
-  "name": "6a880ec46aafdca9e091fb32",
+  "name": "about-me-handbook",
   "version": "1.0.0",
-  "description": "",
+  "description": "《怎么跟我沟通》个人说明书网站（Astro）",
   "main": "index.js",
   "directories": {
     "doc": "docs"
